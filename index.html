@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPerfect - Real AI Image Enhancer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- API Settings Button -->
+    <button id="settings-btn" class="settings-btn" title="AI API Settings">
+        <i class="fa-solid fa-gear"></i> API Key
+    </button>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h1>PixelPerfect</h1>
+            </div>
+            <p>Transform your images into stunning, crystal-clear HD</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="upload-section">
+                <div class="api-warning hidden" id="api-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i> API Key is missing! Please configure it in the settings to use the real AI.
+                </div>
+                
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="drop-content" id="drop-content">
+                        <div class="icon-container">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>Upload your image</h3>
+                        <p>Drag and drop or click to browse</p>
+                        <span class="file-limits">Supports JPG, PNG (Max 10MB)</span>
+                    </div>
+                    <div class="preview-container hidden" id="preview-container">
+                        <img id="image-preview" src="" alt="Preview">
+                        <button class="remove-btn" id="remove-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                
+                <button class="primary-btn disabled" id="generate-btn" disabled>
+                    <span class="btn-text">Enhance to HD</span>
+                    <i class="fa-solid fa-bolt"></i>
+                </button>
+            </div>
+
+            <div class="processing-section hidden" id="processing-section">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <div class="spinner-inner"></div>
+                </div>
+                <h3 id="loading-title">Enhancing your image...</h3>
+                <p id="loading-desc">Sending data to AI Server and processing 4 variations...</p>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+
+            <div class="results-section hidden" id="results-section">
+                <div class="results-header">
+                    <h2><i class="fa-solid fa-check-circle"></i> Enhancement Complete</h2>
+                    <p>Select your favorite variation to download</p>
+                </div>
+                
+                <div class="results-grid" id="results-grid">
+                    <!-- Results will be injected here via JS -->
+                </div>
+
+                <button class="secondary-btn" id="start-over-btn">
+                    <i class="fa-solid fa-rotate-left"></i> Enhance Another Image
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> API Configuration</h2>
+                <button class="close-modal" id="close-settings"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>To generate real HD images, please provide a Hugging Face API Token. We use open-source upscaler models.</p>
+                <div class="input-group">
+                    <label for="api-key">Hugging Face Access Token</label>
+                    <input type="password" id="api-key" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                </div>
+                <p class="api-help">You can get a free token from <a href="https://huggingface.co/settings/tokens" target="_blank">huggingface.co</a></p>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn" id="save-settings">Save & Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox hidden" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightbox-img" src="" alt="Fullscreen Preview">
+        <div class="lightbox-actions">
+            <button class="download-btn-large" id="lightbox-download">
+                <i class="fa-solid fa-download"></i> Download HD
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
